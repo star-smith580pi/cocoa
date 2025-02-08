@@ -88,8 +88,6 @@ export class UpbitWebsocketClient implements OnModuleInit {
 
   private async handleTickerData(data: UpbitTickerResponse) {
     try {
-      // KRW 마켓만 처리
-      if (!data.code.startsWith('KRW-')) return;
 
       const { baseToken, quoteToken } = parseUpbitMarket(data.code);
       const redisKey = createTickerKey('upbit', baseToken, quoteToken);
