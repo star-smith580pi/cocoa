@@ -113,10 +113,10 @@ export class BithumbWebsocketClient implements OnModuleInit {
         exchange: 'bithumb',
         baseToken,
         quoteToken,
-        price: parseFloat(data.content.lastPrice),
+        price: parseFloat(data.content.closePrice),
         volume: parseFloat(data.content.volume),
-        change24h: parseFloat(data.content.priceChangePercent),
-        timestamp: data.content.closeTime,
+        change24h: parseFloat(data.content.chgRate) * 100,
+        timestamp: parseInt(data.content.time),
       };
       await this.redisService.set(redisKey, JSON.stringify(tickerData));
     } catch (error) {
